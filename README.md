@@ -1,15 +1,15 @@
 # Awesome Kling API 🎞️ — Prompts, Variants & One-Call Video Generation
 
-> The most complete open guide to **Kuaishou Kling — the cinematic AI video model (Kling 4.0 · 4.0 Flash · 3.0 · o3 · Kling Image 4.0)** — a community prompt library and a single API to run every variant.
+> Start with **Kling 4.5 Preview** or browse earlier versions, example requests and the prompt library below.
 
 <p align="center">
-  <a href="https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><img src="https://img.shields.io/badge/▶_Run_Kling_4.0-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Kling 4.0"></a>
+  <a href="https://wavespeed.ai/kling-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><img src="https://img.shields.io/badge/▶_Run_Kling_4.5_Preview-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Kling 4.5 Preview"></a>
   <a href="https://wavespeed.ai/kling-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><img src="https://img.shields.io/badge/Kling_3.0-Try_Now-7C3AED?style=for-the-badge&labelColor=0B0B0F" alt="Kling 3.0"></a>
 </p>
 
 <p align="center">
   <b>🌊 Powered by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api">WaveSpeedAI</a> — serverless Kling API, pay-as-you-go, zero cold starts.</b><br>
-  <a href="https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><b>→ Get a Kling 4.0 API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/kling-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><b>→ Try Kling 3.0</b></a>
+  <a href="https://wavespeed.ai/kling-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><b>→ Get a Kling 4.5 Preview API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/kling-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><b>→ Try Kling 3.0</b></a>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 > **Generate right now**
 > ```bash
 > npm i -g @wavespeed/cli && wavespeed login
-> wavespeed run kwaivgi/kling-v4.0/text-to-video -p "your prompt"
+> wavespeed run kwaivgi/kling-v4.5-preview/text-to-video -p "your prompt"
 > ```
 > No GPU, no cold start — the same endpoint powers every prompt below.
 
@@ -39,16 +39,16 @@
 
 ## What is Kling?
 
-**Kling** (by Kuaishou) is a cinematic AI video model known for smooth motion, strong physics, and long-shot coherence. WaveSpeedAI serves the full lineup — the flagship **Kling 4.0** and **4.0 Flash** (text, image and reference to video, video edit, video extend), Kling 3.0 (std / pro / 4k / turbo), Kling o3, Kling Image 4.0, motion control, lipsync and effects.
+**Kling 4.5 Preview** supports text-to-video, image-to-video. Choose 3–45 whole seconds and `480p` or `1080p`. For image-to-video the first image sets the aspect ratio. Add `last_image` to guide the final frame.
 
 ---
 
 ## Run it via API
 
-One endpoint, submit + poll. Swap the model path for any variant below.
+Submit once. Replace `<prediction_id>` with the returned `data.id` and repeat only the GET request every few seconds. Read `data.outputs` on `completed` or `data.error` on `failed`. For other variants, check the required media inputs on the model page.
 
 ```bash
-curl -s -X POST "https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/text-to-video" \
+curl -s -X POST "https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.5-preview/text-to-video" \
   -H "Authorization: Bearer $WAVESPEED_API_KEY" -H "Content-Type: application/json" \
   -d '{"prompt": "A samurai drawing a katana in slow motion, cherry blossoms, cinematic", "aspect_ratio": "16:9"}'
 # → {"data": {"id": "<prediction_id>"}}
@@ -58,9 +58,9 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 # → status: completed → outputs: ["<url>"]
 ```
 
-**[→ Get your Kling 4.0 API key](https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)** · pay-as-you-go, live pricing on each model page.
+**[→ Get your Kling 4.5 Preview API key](https://wavespeed.ai/kling-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)** · pay-as-you-go, live pricing on each model page.
 
-**Python wrapper:** [kling-4.0-api](https://github.com/WaveSpeedAI/kling-4.0-api) — one typed function per Kling 4.0 endpoint, built on the official SDK.
+**Python wrappers:** [Kling 4.5 Preview](https://github.com/WaveSpeedAI/kling-4.5-api) · [Previous version (4.0)](https://github.com/WaveSpeedAI/kling-4.0-api)
 
 ---
 
@@ -68,7 +68,11 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 
 All variants open in-browser with a copy-paste API snippet.
 
-### Kling 4.0 — flagship &nbsp;[▶ API](https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
+### Kling 4.5 Preview
+
+[text-to-video](https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [image-to-video](https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/image-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
+
+### Kling 4.0 &nbsp;[▶ API](https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
 [text-to-video](https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [image-to-video](https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [reference-to-video](https://wavespeed.ai/models/kwaivgi/kling-v4.0/reference-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [video-edit](https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [video-extend](https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-extend?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
 
 ### Kling 4.0 Flash &nbsp;[▶ API](https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
@@ -81,9 +85,9 @@ All variants open in-browser with a copy-paste API snippet.
 [o3-pro t2v](https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [o3-pro i2v](https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/image-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [o3-pro reference](https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/reference-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [o3-pro video-edit](https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/video-edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
 
 ### Kling Image 4.0 & tools &nbsp;[▶ API](https://wavespeed.ai/kling-image-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
-[image 4.0 t2i](https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/text-to-image?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [image 4.0 edit](https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [lipsync](https://wavespeed.ai/models/kwaivgi/kling-lipsync/audio-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [effects](https://wavespeed.ai/models/kwaivgi/kling-effects?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [elements](https://wavespeed.ai/models/kwaivgi/kling-elements?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
+[image 4.0 t2i](https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/text-to-image?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [image 4.0 edit](https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [lipsync](https://wavespeed.ai/models/kwaivgi/kling-lipsync/audio-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api) · [effects](https://wavespeed.ai/models/kwaivgi/kling-effects?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
 
-> Full catalog: **[wavespeed.ai/kling-4-api](https://wavespeed.ai/kling-4-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)**
+> [Kling 4.5 Preview pricing and playground](https://wavespeed.ai/kling-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api)
 
 ---
 
@@ -302,6 +306,9 @@ Part of the WaveSpeedAI **Awesome Model** series — one guide per frontier mode
 - 🖼️ [awesome-seedream-api](https://github.com/WaveSpeedAI/awesome-seedream-api) — ByteDance Seedream image
 - 🎨 [awesome-gpt-image-api](https://github.com/WaveSpeedAI/awesome-gpt-image-api) — OpenAI GPT Image
 - 🍌 [awesome-nano-banana-api](https://github.com/WaveSpeedAI/awesome-nano-banana-api) — Google Nano Banana image
+- [awesome-happywan-api](https://github.com/WaveSpeedAI/awesome-happywan-api) — Alibaba HappyWan and Prime video
+- [awesome-muse-image-api](https://github.com/WaveSpeedAI/awesome-muse-image-api) — Meta Muse Image 2 generation and editing
+- [awesome-magi-api](https://github.com/WaveSpeedAI/awesome-magi-api) — Sand AI MAGI-2 video
 
 ---
 
@@ -315,4 +322,4 @@ PRs welcome:
 [CC0-1.0](LICENSE) — text & prompts are free to use. Model outputs follow the model provider's and [WaveSpeed](https://wavespeed.ai)'s terms.
 
 ---
-<p align="center"><sub>Maintained by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api">WaveSpeedAI</a> — the fastest way to run frontier image & video models via one API. <a href="https://wavespeed.ai/kling-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><b>Run Kling →</b></a></sub></p>
+<p align="center"><sub>Maintained by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api">WaveSpeedAI</a> — the fastest way to run frontier image & video models via one API. <a href="https://wavespeed.ai/kling-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-kling-api"><b>Run Kling →</b></a></sub></p>
